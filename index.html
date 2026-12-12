@@ -3,631 +3,395 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Асвега Комплект — поверка, ремонт, монтаж и обслуживание теплосчётчиков</title>
-<meta name="description" content="Комплексные решения в области учёта тепловой энергии для УК, ТСЖ, ЖСК и организаций Москвы и Московской области.">
-<meta name="format-detection" content="telephone=no">
-<style>
-:root{
-  --blue:#123b70;
-  --blue-dark:#0b2749;
-  --blue-light:#eaf2fb;
-  --red:#d52b35;
-  --red-dark:#b8202a;
-  --text:#18222f;
-  --muted:#5e6b7d;
-  --line:#dce4ed;
-  --bg:#f5f8fb;
-  --white:#fff;
-  --radius:14px;
-  --shadow:0 10px 30px rgba(18,59,112,.08);
-  --container:1180px;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-body{
-  margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-size:16px;line-height:1.55;color:var(--text);background:var(--white);
-  -webkit-text-size-adjust:100%;
-}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit;color:inherit}
-h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(30px,4.6vw,54px);line-height:1.08;letter-spacing:-.01em}
-h2{font-size:clamp(26px,3.4vw,40px);line-height:1.15}
-h3{font-size:19px;line-height:1.28}
-.container{width:min(100% - 32px,var(--container));margin:0 auto}
-section[id]{scroll-margin-top:76px}
-.skip{
-  position:fixed;z-index:999;top:8px;left:8px;padding:10px 16px;
-  background:var(--blue-dark);color:#fff;border-radius:8px;
-  transform:translateY(-160%);transition:transform .18s
-}
-.skip:focus{transform:translateY(0)}
-:focus-visible{outline:3px solid rgba(213,43,53,.5);outline-offset:3px}
-
-/* header */
-.topbar{background:var(--white);border-bottom:1px solid var(--line)}
-.topbar__inner{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:24px;min-height:80px;padding:14px 0
-}
-.brand{display:flex;align-items:center;gap:14px;min-width:0}
-.brand__logo{height:52px;width:auto;flex:0 0 auto}
-.brand__text{max-width:260px;font-size:13px;line-height:1.35;color:var(--muted)}
-.contacts{display:flex;align-items:center;gap:22px}
-.contacts__item{display:flex;flex-direction:column;gap:1px;white-space:nowrap}
-.contacts__label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.contacts__value{font-size:15px;font-weight:700;color:var(--blue-dark)}
-.contacts__value:hover{color:var(--red)}
-
-/* buttons */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:46px;padding:12px 22px;border:1px solid transparent;border-radius:8px;
-  font-weight:700;font-size:15px;text-align:center;cursor:pointer;
-  transition:background-color .18s,border-color .18s,transform .18s,color .18s
-}
-.btn:hover{transform:translateY(-1px)}
-.btn--red{background:var(--red);color:#fff}
-.btn--red:hover{background:var(--red-dark)}
-.btn--outline{border-color:var(--blue);color:var(--blue);background:transparent}
-.btn--outline:hover{background:var(--blue);color:#fff}
-.btn--ghost{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
-.btn--ghost:hover{background:rgba(255,255,255,.12)}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:60;background:var(--blue)}
-.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
-.menu{display:flex;align-items:center;gap:20px;margin:0;padding:0;list-style:none}
-.menu a{display:inline-flex;align-items:center;min-height:56px;font-size:14px;color:#fff;opacity:.92}
-.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
-.nav__search{font-size:14px;color:#fff;opacity:.85;white-space:nowrap}
-.nav__search:hover{opacity:1}
-.nav-toggle{
-  display:none;align-items:center;gap:8px;
-  min-height:42px;padding:8px 14px;cursor:pointer;
-  border:1px solid rgba(255,255,255,.5);border-radius:7px;
-  background:transparent;color:#fff;font-size:14px
-}
-.nav-toggle__bars{
-  display:block;width:16px;height:2px;background:#fff;position:relative
-}
-.nav-toggle__bars::before,.nav-toggle__bars::after{
-  content:"";position:absolute;left:0;width:16px;height:2px;background:#fff
-}
-.nav-toggle__bars::before{top:-5px}
-.nav-toggle__bars::after{top:5px}
-
-/* hero */
-.hero{
-  background:linear-gradient(100deg,#eaf2fb 0%,#f7fafd 55%,#eef4fb 100%);
-  overflow:hidden
-}
-.hero__inner{
-  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
-  align-items:center;gap:44px;padding:clamp(48px,6vw,78px) 0
-}
-.eyebrow{
-  display:inline-block;margin-bottom:16px;
-  font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)
-}
-.hero h1{max-width:680px;margin-bottom:20px;color:var(--blue-dark)}
-.hero__text{max-width:640px;margin-bottom:28px;font-size:17px;color:#39495e}
-.hero__actions{display:flex;flex-wrap:wrap;gap:12px}
-.hero__media{display:flex;justify-content:center;align-items:center}
-.hero__img{
-  width:100%;max-height:380px;object-fit:contain;
-  filter:drop-shadow(0 20px 40px rgba(18,59,112,.14))
-}
-
-/* sections */
-.section{padding:clamp(52px,6.5vw,84px) 0}
-.section--muted{background:var(--bg)}
-.head{max-width:720px;margin-bottom:36px}
-.head h2{margin-bottom:12px;color:var(--blue-dark)}
-.head p{margin-bottom:0;font-size:17px;color:var(--muted)}
-
-/* advantages */
-.advantages{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:0;padding:0;list-style:none}
-.advantage{
-  padding:22px;border:1px solid var(--line);border-radius:var(--radius);
-  background:var(--white);box-shadow:var(--shadow)
-}
-.advantage strong{display:block;margin-bottom:6px;font-size:16px;color:var(--blue)}
-.advantage span{font-size:14px;color:var(--muted)}
-
-/* cards */
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.card{
-  display:flex;flex-direction:column;overflow:hidden;
-  border:1px solid var(--line);border-radius:var(--radius);
-  background:var(--white);box-shadow:var(--shadow)
-}
-.card__img{width:100%;height:150px;object-fit:cover;background:var(--blue-light)}
-.card__body{padding:20px;display:flex;flex-direction:column;gap:8px}
-.card__body h3{margin:0;color:var(--blue-dark);font-size:17px}
-.card__body p{margin:0;font-size:14px;color:var(--muted)}
-
-/* two col */
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.box{padding:clamp(22px,3vw,32px);border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow)}
-.box h2,.box h3{margin-bottom:14px;color:var(--blue-dark)}
-.box p{color:var(--muted)}
-.box p:last-child{margin-bottom:0}
-.list{display:grid;gap:11px;margin:0;padding:0;list-style:none}
-.list li{position:relative;padding-left:26px}
-.list li::before{
-  content:"";position:absolute;top:.62em;left:0;
-  width:8px;height:8px;border-radius:50%;background:var(--red)
-}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
-.step{
-  position:relative;padding:26px 22px;border:1px solid var(--line);
-  border-radius:var(--radius);background:var(--white)
-}
-.step::before{
-  display:block;margin-bottom:14px;font-size:24px;font-weight:700;color:var(--red);
-  content:counter(step,decimal-leading-zero);counter-increment:step
-}
-.step h3{margin-bottom:8px;color:var(--blue-dark)}
-.step p{margin-bottom:0;font-size:14px;color:var(--muted)}
-
-/* equipment */
-.equipment{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.equipment__item{
-  padding:28px;border-radius:var(--radius);
-  background:var(--blue);color:#fff
-}
-.equipment__item h3{margin-bottom:10px}
-.equipment__item p{margin-bottom:0;font-size:15px;color:rgba(255,255,255,.82)}
-
-/* works */
-.works{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.work{overflow:hidden;border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow)}
-.work img{width:100%;height:220px;object-fit:cover;background:var(--blue-light)}
-.work__body{padding:18px 20px}
-.work__body h3{margin:0;font-size:17px;color:var(--blue-dark)}
-
-/* cta / form */
-.cta{background:var(--blue-dark);color:#fff}
-.cta__inner{
-  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  align-items:start;gap:44px
-}
-.cta h2{margin-bottom:14px;color:#fff}
-.cta__lead{margin-bottom:0;color:rgba(255,255,255,.78)}
-.form{
-  display:grid;gap:14px;padding:clamp(20px,2.6vw,28px);
-  border-radius:var(--radius);background:var(--white);color:var(--text)
-}
-.field{display:grid;gap:6px}
-.field label{font-size:14px;font-weight:700;color:var(--blue-dark)}
-.field input,.field textarea{
-  width:100%;padding:13px 14px;
-  border:1px solid var(--line);border-radius:8px;background:var(--white)
-}
-.field input[type=file]{padding:10px 12px;font-size:14px}
-.field textarea{min-height:104px;resize:vertical}
-.form__note{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
-.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
-
-/* contacts */
-.contacts-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px}
-.contact-card{padding:26px;border-radius:var(--radius);background:var(--bg)}
-.contact-card h3{margin-bottom:16px;color:var(--blue-dark)}
-.contact-card p{margin-bottom:9px;color:var(--muted)}
-.contact-card p:last-child{margin-bottom:0}
-.contact-card a{color:var(--blue-dark);font-weight:700}
-.contact-card a:hover{color:var(--red)}
-
-/* footer */
-.footer{padding:34px 0;background:#091f3d;color:rgba(255,255,255,.75)}
-.footer__inner{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
-.footer__title{margin-bottom:6px;font-weight:700;color:#fff}
-.footer__links{display:flex;flex-wrap:wrap;gap:12px 20px;font-size:14px}
-.footer__links a:hover{color:#fff}
-
-/* responsive */
-@media (max-width:1120px){
-  .advantages{grid-template-columns:repeat(3,1fr)}
-  .cards{grid-template-columns:repeat(3,1fr)}
-  .menu{gap:13px}
-  .menu a{font-size:13px}
-}
-@media (max-width:900px){
-  .topbar__inner{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 0}
-  .contacts{flex-wrap:wrap;gap:14px 22px}
-  .nav__inner{flex-wrap:wrap;padding:6px 0}
-  .nav-toggle{display:inline-flex}
-  .menu{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 14px}
-  .menu.is-open{display:flex}
-  .menu a{min-height:44px;border-top:1px solid rgba(255,255,255,.14);font-size:15px}
-  .nav__search{display:none}
-  .hero__inner,.cta__inner,.contacts-grid,.cols{grid-template-columns:1fr}
-  .hero__inner{gap:28px}
-  .hero__img{max-height:300px}
-  .steps,.equipment,.works{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:600px){
-  .brand{gap:10px}
-  .brand__logo{height:42px}
-  .brand__text{font-size:12px;max-width:210px}
-  .advantages,.cards,.steps,.equipment,.works{grid-template-columns:1fr}
-  .hero__actions .btn{width:100%}
-  .footer__inner{flex-direction:column}
-  .card__img{height:190px}
-}
-</style>
+<title>АСВЕГА КОМПЛЕКТ — поверка, ремонт, монтаж и обслуживание теплосчётчиков</title>
+<meta name="description" content="Поверка, ремонт, монтаж и техническое обслуживание теплосчётчиков и узлов учёта тепловой энергии для УК, ТСЖ, ЖСК и организаций Москвы и Московской области.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Перейти к содержимому</a>
 
-<a class="skip" href="#main">Перейти к содержанию</a>
-
-<header>
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <a class="brand" href="#home" aria-label="Асвега Комплект — на главную">
-        <img class="brand__logo" src="./logo.png" alt="Асвега Комплект" width="200" height="52">
-        <span class="brand__text">Комплексные решения в области учёта тепловой энергии</span>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="hdr-logo" href="#top">
+      <img src="logo.png" alt="АСВЕГА КОМПЛЕКТ" width="240" height="78">
+    </a>
+    <p class="hdr-tag">Комплексные решения<br>в области учёта тепловой энергии</p>
+    <div class="hdr-c">
+      <a class="hdr-tel" href="tel:+74957963958">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h3l2 5-2 1.5a12 12 0 0 0 5.5 5.5L16 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
+        8 (495) 796-39-58
       </a>
-
-      <div class="contacts">
-        <div class="contacts__item">
-          <span class="contacts__label">Телефон</span>
-          <!-- ЗАМЕНИТЕ на реальный номер -->
-          <a class="contacts__value" href="tel:+70000000000">+7 (000) 000-00-00</a>
-        </div>
-        <div class="contacts__item">
-          <span class="contacts__label">Email</span>
-          <!-- ЗАМЕНИТЕ на реальный адрес -->
-          <a class="contacts__value" href="mailto:info@example.ru">info@example.ru</a>
-        </div>
-        <a class="btn btn--red" href="#request">Заказать звонок</a>
-      </div>
+      <a class="hdr-mail" href="mailto:aswegakom@mail.ru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6 9-6"/></svg>
+        aswegakom@mail.ru
+      </a>
     </div>
+    <a class="btn btn-blue hdr-btn" href="#request">Заказать звонок</a>
   </div>
-
-  <nav class="nav" aria-label="Основная навигация">
-    <div class="container nav__inner">
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
-        <span class="nav-toggle__bars" aria-hidden="true"></span>
-        Меню
-      </button>
-
-      <ul class="menu" id="menu">
-        <li><a href="#home">Главная</a></li>
-        <li><a href="#services">Услуги</a></li>
-        <li><a href="#equipment">Оборудование</a></li>
-        <li><a href="#prices">Цены</a></li>
-        <li><a href="#about">О компании</a></li>
-        <li><a href="#docs">Документы</a></li>
-        <li><a href="#works">Наши работы</a></li>
-        <li><a href="#contacts">Контакты</a></li>
-      </ul>
-
-      <a class="nav__search" href="#services">Поиск</a>
-    </div>
-  </nav>
 </header>
+
+<nav class="nav" aria-label="Основная навигация">
+  <div class="wrap nav-in">
+    <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-list">Меню</button>
+    <ul class="nav-list" id="nav-list">
+      <li><a href="#top">Главная</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#devices">Оборудование</a></li>
+      <li><a href="#prices">Цены</a></li>
+      <li><a href="#about">О компании</a></li>
+      <li><a href="#documents">Документы</a></li>
+      <li><a href="#works">Наши работы</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <form class="nav-search" id="site-search" role="search">
+      <label class="sr" for="search-input">Поиск по странице</label>
+      <input id="search-input" type="search" placeholder="Поиск" autocomplete="off">
+      <button type="submit" aria-label="Найти">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      </button>
+    </form>
+  </div>
+</nav>
 
 <main id="main">
 
-  <section class="hero" id="home">
-    <div class="container hero__inner">
-      <div>
-        <span class="eyebrow">Асвега Комплект</span>
-        <h1>Поверка, ремонт, монтаж и обслуживание теплосчётчиков</h1>
-        <p class="hero__text">
-          Комплексные решения в области учёта тепловой энергии для управляющих
-          компаний, ТСЖ, ЖСК и организаций Москвы и Московской области.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--red" href="#request">Оставить заявку</a>
-          <a class="btn btn--outline" href="#request">Получить коммерческое предложение</a>
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <h1>Поверка, ремонт, монтаж<br>и&nbsp;обслуживание<br>теплосчётчиков</h1>
+    <p class="hero-sub">Полный комплекс работ по узлам учёта тепловой энергии для УК, ТСЖ, ЖСК и&nbsp;организаций Москвы и&nbsp;Московской области</p>
+    <div class="hero-btns">
+      <a class="btn btn-blue" href="#request">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/></svg>
+        Оставить заявку
+      </a>
+      <a class="btn btn-wire" href="#request">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2.5h8l5 5V21H6z"/><path d="M14 2.5v5h5"/></svg>
+        Получить коммерческое предложение
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-adv" id="advantages">
+  <div class="wrap">
+    <h2 class="sr">Преимущества</h2>
+    <ul class="adv">
+      <li class="adv-i">
+        <span class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <span>Оперативные сроки работ</span>
+      </li>
+      <li class="adv-i">
+        <span class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l7.5 3v6.2c0 4.6-3.6 7.8-7.5 9.3-3.9-1.5-7.5-4.7-7.5-9.3V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span>
+        <span>Аккредитация и&nbsp;допуски</span>
+      </li>
+      <li class="adv-i">
+        <span class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17.5 14c2.4 0 3.5 1.8 3.5 4"/></svg></span>
+        <span>15 лет на&nbsp;рынке</span>
+      </li>
+      <li class="adv-i">
+        <span class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21.5s7.5-6.8 7.5-11.5a7.5 7.5 0 1 0-15 0c0 4.7 7.5 11.5 7.5 11.5z"/><circle cx="12" cy="9.8" r="2.8"/></svg></span>
+        <span>Работаем по&nbsp;Москве и&nbsp;МО</span>
+      </li>
+      <li class="adv-i">
+        <span class="adv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9.5l3-3 4 4-3 3a6 6 0 0 0 7 7l3-3 4 4-3 3c-1 .5-2 .8-3 .8A13.8 13.8 0 0 1 2.2 12.5c0-1 .3-2 .8-3z"/></svg></span>
+        <span>Долгосрочное обслуживание</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Наши услуги</h2>
+      <a class="more" href="#request">Все услуги →</a>
+    </div>
+    <ul class="cards5">
+      <li class="sc">
+        <div class="sc-ph ph" style="background-image:url('service-1.jpg')"></div>
+        <div class="sc-body">
+          <h3>Поверка теплосчётчиков</h3>
+          <p>Метрологическая поверка и оформление документов</p>
+          <a class="sc-arr" href="#request" aria-label="Поверка теплосчётчиков">→</a>
         </div>
+      </li>
+      <li class="sc">
+        <div class="sc-ph ph" style="background-image:url('service-2.jpg')"></div>
+        <div class="sc-body">
+          <h3>Ремонт теплосчётчиков</h3>
+          <p>Диагностика и устранение неисправностей</p>
+          <a class="sc-arr" href="#request" aria-label="Ремонт теплосчётчиков">→</a>
+        </div>
+      </li>
+      <li class="sc">
+        <div class="sc-ph ph" style="background-image:url('service-3.jpg')"></div>
+        <div class="sc-body">
+          <h3>Монтаж и&nbsp;замена</h3>
+          <p>Установка и модернизация узлов учёта тепла</p>
+          <a class="sc-arr" href="#request" aria-label="Монтаж и замена">→</a>
+        </div>
+      </li>
+      <li class="sc">
+        <div class="sc-ph ph" style="background-image:url('service-4.jpg')"></div>
+        <div class="sc-body">
+          <h3>Техническое обслуживание</h3>
+          <p>Регламентные работы, контроль и настройка</p>
+          <a class="sc-arr" href="#request" aria-label="Техническое обслуживание">→</a>
+        </div>
+      </li>
+      <li class="sc">
+        <div class="sc-ph ph" style="background-image:url('service-5.jpg')"></div>
+        <div class="sc-body">
+          <h3>Продажа оборудования</h3>
+          <p>Теплосчётчики, расходомеры, комплектующие</p>
+          <a class="sc-arr" href="#request" aria-label="Продажа оборудования">→</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-tight" id="complex">
+  <div class="wrap">
+    <div class="cx">
+      <div class="cx-left">
+        <h2 class="cx-title">Комплексное<br>обслуживание<br>для УК и&nbsp;ТСЖ</h2>
       </div>
-      <div class="hero__media">
-        <img class="hero__img" src="./hero.jpg" alt="Оборудование для учёта тепловой энергии" width="560" height="380">
+      <div class="cx-right">
+        <ul class="checks">
+          <li>Поверка и ремонт приборов учёта</li>
+          <li>Подготовка узлов учёта к отопительному сезону</li>
+          <li>Обслуживание по договору</li>
+          <li>Работа с большим количеством объектов</li>
+        </ul>
+        <a class="btn btn-wire-dark" href="#request">Подробнее →</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" aria-labelledby="advantages-title">
-    <div class="container">
-      <div class="head">
-        <h2 id="advantages-title">Почему выбирают нас</h2>
-      </div>
-      <ul class="advantages">
-        <li class="advantage"><strong>Оперативные сроки</strong><span>Организуем работу в согласованные сроки.</span></li>
-        <li class="advantage"><strong>Аккредитация и допуски</strong><span>Работаем в соответствии с требованиями отрасли.</span></li>
-        <li class="advantage"><strong>Более 10 лет опыта</strong><span>Знаем особенности обслуживания узлов учёта.</span></li>
-        <li class="advantage"><strong>Москва и область</strong><span>Работаем с организациями Москвы и Московской области.</span></li>
-        <li class="advantage"><strong>Долгосрочное обслуживание</strong><span>Комплексный подход к работе с объектами.</span></li>
+<section class="sec" id="process">
+  <div class="wrap">
+    <h2>Схема работы</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h3l2 5-2 1.5a12 12 0 0 0 5.5 5.5L16 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg></span>
+        <div><h3><span class="step-n">1.</span> Заявка</h3><p>Оставьте заявку на&nbsp;сайте или по&nbsp;телефону</p></div>
+      </li>
+      <li class="step">
+        <span class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg></span>
+        <div><h3><span class="step-n">2.</span> Расчёт</h3><p>Согласуем объём работ и&nbsp;стоимость</p></div>
+      </li>
+      <li class="step">
+        <span class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 3.5-3.5"/></svg></span>
+        <div><h3><span class="step-n">3.</span> Выполнение</h3><p>Проводим поверку, ремонт, монтаж или обслуживание</p></div>
+      </li>
+      <li class="step">
+        <span class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 2.5h8l5 5V21H6z"/><path d="M14 2.5v5h5M9 13h6M9 16.5h4"/></svg></span>
+        <div><h3><span class="step-n">4.</span> Документы</h3><p>Передаём полный пакет оформленных документов</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="devices">
+  <div class="wrap">
+    <h2>С какими приборами работаем</h2>
+    <div class="dev">
+      <ul class="dev-grid">
+        <li class="dev-i">
+          <div class="dev-ph ph" style="background-image:url('device-1.jpg')"></div>
+          <span class="dev-n">ВИС.Т</span>
+        </li>
+        <li class="dev-i">
+          <div class="dev-ph ph" style="background-image:url('device-2.jpg')"></div>
+          <span class="dev-n">SA-94</span>
+        </li>
+        <li class="dev-i">
+          <div class="dev-ph ph" style="background-image:url('device-3.jpg')"></div>
+          <span class="dev-n">ТЭМ</span>
+        </li>
+        <li class="dev-i">
+          <div class="dev-ph ph" style="background-image:url('device-4.jpg')"></div>
+          <span class="dev-n">ВКТ</span>
+        </li>
+        <li class="dev-i">
+          <div class="dev-ph ph" style="background-image:url('device-5.jpg')"></div>
+          <span class="dev-n">СПТ</span>
+        </li>
+        <li class="dev-i dev-more">
+          <span class="dev-dots">…</span>
+          <span class="dev-n">и&nbsp;другие модели</span>
+        </li>
+      </ul>
+      <ul class="checks checks-box">
+        <li>Распространённые и редкие модели</li>
+        <li>Поверка, ремонт, настройка</li>
+        <li>Подбор и замена оборудования</li>
       </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section section--muted" id="services" aria-labelledby="services-title">
-    <div class="container">
-      <div class="head">
-        <h2 id="services-title">Наши услуги</h2>
-        <p>Основные направления работы в области учёта тепловой энергии.</p>
+<section class="sec" id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Наши работы</h2>
+      <a class="more" href="#request">Все проекты →</a>
+    </div>
+    <ul class="works">
+      <li class="wk">
+        <div class="wk-ph ph" style="background-image:url('work-1.jpg')"></div>
+        <div class="wk-body">
+          <h3>Модернизация узла учёта</h3>
+          <p>ЖСК, г. Москва</p>
+          <a class="sc-arr" href="#request" aria-label="Модернизация узла учёта, ЖСК, г. Москва">→</a>
+        </div>
+      </li>
+      <li class="wk">
+        <div class="wk-ph ph" style="background-image:url('work-2.jpg')"></div>
+        <div class="wk-body">
+          <h3>Поверка и обслуживание теплосчётчиков</h3>
+          <p>УК, Московская область</p>
+          <a class="sc-arr" href="#request" aria-label="Поверка и обслуживание теплосчётчиков, УК, МО">→</a>
+        </div>
+      </li>
+      <li class="wk">
+        <div class="wk-ph ph" style="background-image:url('work-3.jpg')"></div>
+        <div class="wk-body">
+          <h3>Замена теплосчётчика</h3>
+          <p>ТСЖ, г. Балашиха</p>
+          <a class="sc-arr" href="#request" aria-label="Замена теплосчётчика, ТСЖ, Балашиха">→</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-tight" id="about">
+  <div class="wrap">
+    <div class="trio">
+      <div class="trio-c">
+        <h2>О компании</h2>
+        <p>ООО «АСВЕГА-комплект» — компания, работающая на рынке поставок оборудования и предоставления услуг в области энергосбережения. Комплексный подход к решению задач заказчиков и 15 лет работы на рынке.</p>
+        <ul class="ticks">
+          <li>Поставка и монтаж узлов учёта</li>
+          <li>Поверка, ремонт, обслуживание</li>
+          <li>Проектирование и диспетчеризация</li>
+        </ul>
       </div>
+      <div class="trio-c" id="prices">
+        <h2>Цены</h2>
+        <p>Стоимость зависит от типа прибора и объёма работ. Прайс-листы и расчёт предоставляем по запросу.</p>
+        <p class="trio-tel">8 (495) 796-39-58</p>
+        <a class="btn btn-blue" href="#request">Запросить прайс →</a>
+      </div>
+      <div class="trio-c" id="documents">
+        <h2>Документы</h2>
+        <div class="empty">Материалы раздела готовятся.</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <!-- Фото переиспользуются из имеющихся файлов. Замените на отдельные снимки услуг, если они появятся. -->
-      <div class="cards">
-        <article class="card">
-          <img class="card__img" src="./service-1.jpg" alt="Поверка теплосчётчиков" width="320" height="150" loading="lazy">
-          <div class="card__body">
-            <h3>Поверка теплосчётчиков</h3>
-            <p>Работы по поверке оборудования узлов учёта.</p>
+<section class="sec sec-soft" id="request">
+  <div class="wrap">
+    <div class="form-card">
+      <div class="form-intro">
+        <h2>Запросить коммерческое<br>предложение</h2>
+        <p>Отправьте перечень приборов — мы&nbsp;подготовим расчёт. Заявка уходит на&nbsp;почту <a href="mailto:aswegakom@mail.ru">aswegakom@mail.ru</a>, ответим в рабочее время.</p>
+      </div>
+      <form class="form" id="request-form" action="send.php" method="post" enctype="multipart/form-data" novalidate>
+        <div class="f-row">
+          <div class="f">
+            <label for="f-name">Как к&nbsp;вам обращаться <span class="star">*</span></label>
+            <input id="f-name" name="name" type="text" required autocomplete="name">
           </div>
-        </article>
-
-        <article class="card">
-          <img class="card__img" src="./service-2.jpg" alt="Ремонт теплосчётчиков" width="320" height="150" loading="lazy">
-          <div class="card__body">
-            <h3>Ремонт теплосчётчиков</h3>
-            <p>Диагностика и восстановление работоспособности.</p>
+          <div class="f">
+            <label for="f-phone">Телефон <span class="star">*</span></label>
+            <input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+7 (___) ___-__-__">
           </div>
-        </article>
-
-        <article class="card">
-          <img class="card__img" src="./service-3.jpg" alt="Монтаж и замена оборудования" width="320" height="150" loading="lazy">
-          <div class="card__body">
-            <h3>Монтаж и замена</h3>
-            <p>Монтажные работы и замена оборудования на объекте.</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <img class="card__img" src="./complex.jpg" alt="Техническое обслуживание" width="320" height="150" loading="lazy">
-          <div class="card__body">
-            <h3>Техническое обслуживание</h3>
-            <p>Плановое обслуживание узлов учёта.</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <img class="card__img" src="./hero.jpg" alt="Продажа оборудования" width="320" height="150" loading="lazy">
-          <div class="card__body">
-            <h3>Продажа оборудования</h3>
-            <p>Подбор и поставка оборудования под задачу заказчика.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="about" aria-labelledby="about-title">
-    <div class="container">
-      <div class="cols">
-        <div class="box">
-          <h2 id="about-title">Комплексное обслуживание для УК и ТСЖ</h2>
-          <p>
-            Помогаем организовать работы, связанные с учётом тепловой энергии,
-            обслуживанием оборудования и поддержанием его работоспособности.
-          </p>
-          <p>
-            Состав работ и условия обслуживания согласовываются индивидуально
-            для каждого объекта.
-          </p>
         </div>
-
-        <div class="box">
-          <h3>Как мы работаем с заказчиком</h3>
-          <ul class="list">
-            <li>Консультация по задаче.</li>
-            <li>Подбор подходящего решения.</li>
-            <li>Согласование состава и сроков работ.</li>
-            <li>Выполнение работ на объекте.</li>
-            <li>Дальнейшее обслуживание по договорённости.</li>
-          </ul>
+        <div class="f f-half">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email">
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--muted" aria-labelledby="steps-title">
-    <div class="container">
-      <div class="head">
-        <h2 id="steps-title">Схема работы</h2>
-      </div>
-      <div class="steps">
-        <article class="step"><h3>Заявка</h3><p>Свяжитесь с нами и расскажите о задаче.</p></article>
-        <article class="step"><h3>Консультация</h3><p>Уточним детали и необходимый состав работ.</p></article>
-        <article class="step"><h3>Согласование</h3><p>Согласуем стоимость, сроки и порядок выполнения.</p></article>
-        <article class="step"><h3>Работа</h3><p>Выполним согласованные работы на объекте.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="equipment" aria-labelledby="equipment-title">
-    <div class="container">
-      <div class="head">
-        <h2 id="equipment-title">С какими приборами работаем</h2>
-      </div>
-      <div class="equipment">
-        <article class="equipment__item">
-          <h3>Теплосчётчики</h3>
-          <p>Оборудование для учёта тепловой энергии.</p>
-        </article>
-        <article class="equipment__item">
-          <h3>Узлы учёта</h3>
-          <p>Работы с элементами узлов учёта на объекте.</p>
-        </article>
-        <article class="equipment__item">
-          <h3>Датчики и комплектующие</h3>
-          <p>Подбор и обслуживание по задаче объекта.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--muted" id="works" aria-labelledby="works-title">
-    <div class="container">
-      <div class="head">
-        <h2 id="works-title">Наши работы</h2>
-      </div>
-      <div class="works">
-        <article class="work">
-          <img src="./complex.jpg" alt="Выполненная работа на объекте" width="400" height="220" loading="lazy">
-          <div class="work__body"><h3>Объект 1</h3></div>
-        </article>
-        <article class="work">
-          <img src="./service-1.jpg" alt="Выполненная работа на объекте" width="400" height="220" loading="lazy">
-          <div class="work__body"><h3>Объект 2</h3></div>
-        </article>
-        <article class="work">
-          <img src="./service-2.jpg" alt="Выполненная работа на объекте" width="400" height="220" loading="lazy">
-          <div class="work__body"><h3>Объект 3</h3></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="prices" aria-labelledby="prices-title">
-    <div class="container">
-      <div class="box">
-        <h2 id="prices-title">Цены</h2>
-        <p>
-          Стоимость работ рассчитывается индивидуально после уточнения
-          параметров объекта и состава необходимых услуг.
-        </p>
-        <a class="btn btn--red" href="#request">Запросить стоимость</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--muted" id="docs" aria-labelledby="docs-title">
-    <div class="container">
-      <div class="box">
-        <h2 id="docs-title">Документы</h2>
-        <p>Документы и материалы предоставляются по запросу.</p>
-        <a class="btn btn--outline" href="#request">Запросить документы</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section cta" id="request" aria-labelledby="request-title">
-    <div class="container cta__inner">
-      <div>
-        <h2 id="request-title">Получить коммерческое предложение</h2>
-        <p class="cta__lead">
-          Оставьте контактные данные. Мы уточним задачу и свяжемся с вами.
-        </p>
-      </div>
-
-      <!-- Требует send.php на PHP-хостинге. Имена полей: name, phone, email, message, file -->
-      <form class="form" action="./send.php" method="post" enctype="multipart/form-data">
-        <div class="field">
-          <label for="name">Ваше имя</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
+        <div class="f">
+          <label for="f-message">Перечень приборов или вопрос</label>
+          <textarea id="f-message" name="message" rows="4"></textarea>
         </div>
-        <div class="field">
-          <label for="phone">Телефон</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+        <div class="f">
+          <span class="f-label">Прикрепить файл (Excel, PDF)</span>
+          <label class="file" for="f-file">
+            <span class="file-btn">Выбрать файл</span>
+            <span class="file-nm" id="file-name">Файл не выбран</span>
+          </label>
+          <input id="f-file" name="file" type="file" accept=".pdf,.xls,.xlsx,.csv" class="sr">
         </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email">
-        </div>
-        <div class="field">
-          <label for="message">Сообщение</label>
-          <textarea id="message" name="message" rows="4"></textarea>
-        </div>
-        <div class="field">
-          <label for="file">Прикрепить файл</label>
-          <input id="file" name="file" type="file">
-        </div>
-
-        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-        <button class="btn btn--red" type="submit">Отправить заявку</button>
-        <p class="form__note">
-          Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
-        </p>
+        <label class="agree">
+          <input type="checkbox" name="consent" required>
+          <span>Согласен на обработку персональных данных</span>
+        </label>
+        <input type="text" name="company" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-blue btn-submit" type="submit">Отправить заявку →</button>
+        <p class="f-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="contacts" aria-labelledby="contacts-title">
-    <div class="container">
-      <div class="head">
-        <h2 id="contacts-title">Контакты</h2>
+<section class="sec" id="contacts">
+  <div class="wrap">
+    <h2>Контакты</h2>
+    <div class="cnt">
+      <div class="cnt-c">
+        <h3>Адрес</h3>
+        <p>111396, Россия, г.&nbsp;Москва,<br>ул.&nbsp;Фрязевская, д.10, стр.2</p>
+        <p class="sm">Метро «Новогиреево», пешком 10–15 мин.</p>
       </div>
-      <div class="contacts-grid">
-        <div class="contact-card">
-          <h3>Асвега Комплект</h3>
-          <p>Комплексные решения в области учёта тепловой энергии.</p>
-          <p>Москва и Московская область.</p>
-        </div>
-        <div class="contact-card">
-          <h3>Свяжитесь с нами</h3>
-          <!-- ЗАМЕНИТЕ на реальные данные -->
-          <p>Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
-          <p>Email: <a href="mailto:info@example.ru">info@example.ru</a></p>
-          <p>Адрес: укажите подтверждённый адрес компании.</p>
-        </div>
+      <div class="cnt-c">
+        <h3>Связаться</h3>
+        <p><a href="tel:+74957963958">8 (495) 796-39-58</a><br>
+           <a href="tel:+74953030829">8 (495) 303-08-29</a><br>
+           Тел/факс <a href="tel:+74953036544">8 (495) 303-65-44</a></p>
+        <p><a href="mailto:aswegakom@mail.ru">aswegakom@mail.ru</a></p>
+      </div>
+      <div class="cnt-c">
+        <h3>Руководство</h3>
+        <p>Хуторов Вячеслав Валерьевич<br><span class="sm">Генеральный директор</span></p>
+        <p>Швецов Алексей Иванович<br><span class="sm">Коммерческий директор</span></p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
-<footer class="footer">
-  <div class="container footer__inner">
-    <div>
-      <div class="footer__title">Асвега Комплект</div>
-      <div>Комплексные решения в области учёта тепловой энергии</div>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <img src="logo.png" alt="АСВЕГА КОМПЛЕКТ" width="200" height="66">
     </div>
-    <nav class="footer__links" aria-label="Навигация в подвале">
-      <a href="#services">Услуги</a>
-      <a href="#equipment">Оборудование</a>
-      <a href="#about">О компании</a>
-      <a href="#works">Наши работы</a>
-      <a href="#contacts">Контакты</a>
+    <nav class="ftr-nav" aria-label="Навигация в подвале">
+      <ul>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#devices">Оборудование</a></li>
+        <li><a href="#about">О компании</a></li>
+        <li><a href="#documents">Документы</a></li>
+        <li><a href="#works">Наши работы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
     </nav>
+    <div class="ftr-cont">
+      <a href="tel:+74957963958">8 (495) 796-39-58</a>
+      <a href="mailto:aswegakom@mail.ru">aswegakom@mail.ru</a>
+      <p>111396, Россия, г. Москва,<br>ул. Фрязевская, д.10, стр.2</p>
+    </div>
   </div>
 </footer>
 
-<script>
-(function () {
-  var toggle = document.querySelector('.nav-toggle');
-  var menu = document.getElementById('menu');
-  if (!toggle || !menu) return;
-
-  function close() {
-    menu.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }
-
-  toggle.addEventListener('click', function () {
-    var open = menu.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  menu.addEventListener('click', function (event) {
-    if (event.target.closest('a')) close();
-  });
-
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') close();
-  });
-
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 900) close();
-  });
-})();
-</script>
-
+<script src="main.js"></script>
 </body>
 </html>
